@@ -756,7 +756,6 @@ fetch(C.url+'/rest/v1/productos?select=*&visible=eq.true&order=orden.asc,creado.
 })();
 </script>
 <script>/* menu con fondo al bajar */(function(){var n=document.querySelector('nav');function m(){n.classList.toggle('baja',window.scrollY>10)}addEventListener('scroll',m,{passive:true});addEventListener('load',m);m()})()</script>
-<script>if(/[?&]boton=b\b/.test(location.search))document.documentElement.classList.add('boton-b')</script>
 <a id="volverAdmin" href="admin.html" hidden>← Administración</a>
 <style>
 #volverAdmin{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;background:var(--bosque);color:var(--crema);padding:11px 18px;border-radius:40px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:'Jost',sans-serif}
@@ -792,12 +791,15 @@ html[data-paleta="5"] #lb .lb-txt .pr{color:var(--arcilla)}
 #lb .lb-txt{display:flex;flex-direction:column;justify-content:center;padding:56px 44px;overflow:auto}
 #lb .lb-hoja{flex:none}
 }
-/* Boton de la ficha. A (normal): verde suave con anillo. B: solo contorno (?boton=b, mientras se decide) */
+/* Boton de la ficha: verde suave con anillo, como los arcos */
 #lb #lbAdd{display:block;align-self:center;min-width:250px;margin:5px auto 0;padding:14px 30px;font:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:40px;border:1px solid transparent;background:color-mix(in srgb,var(--musgo) 90%,var(--crema));color:var(--crema);box-shadow:0 0 0 4px var(--crema),0 0 0 5px color-mix(in srgb,var(--musgo) 45%,transparent);transition:background-color .35s,color .35s}
 #lb #lbAdd:hover{background:var(--musgo)}
 #lb #lbAdd[hidden]{display:none}
-html.boton-b #lb #lbAdd{background:transparent;color:var(--bosque);border-color:var(--bosque);box-shadow:none}
-html.boton-b #lb #lbAdd:hover{background:var(--bosque);color:var(--crema)}
+/* Cerrar (ficha y pedido): cruz fina dentro de un anillo, como los arcos */
+.lb-card .lb-x,#lb .lb-x{font-size:0;width:36px;height:36px;top:14px;right:14px;background:color-mix(in srgb,var(--crema) 55%,transparent);border:1px solid color-mix(in srgb,var(--musgo) 45%,transparent);box-shadow:none;color:var(--bosque);transition:background-color .3s,transform .45s}
+.lb-card .lb-x::before,.lb-card .lb-x::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1px;background:var(--musgo);transform:translate(-50%,-50%) rotate(45deg)}
+.lb-card .lb-x::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.lb-card .lb-x:hover{background:var(--crema);transform:rotate(90deg)}
 /* Computador: al bajar, el menu toma fondo para que el texto no se cruce con sus letras */
 @media(min-width:861px){nav{transition:background-color .45s,box-shadow .45s,color .6s}nav.baja{background-color:var(--crema);box-shadow:0 1px 0 color-mix(in srgb,var(--musgo) 28%,transparent)}}
 /* Coleccion: los tres arcos abiertos por abajo, como el de la portada (el catalogo no cambia) */
