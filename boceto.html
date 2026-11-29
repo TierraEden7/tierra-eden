@@ -542,7 +542,7 @@ document.getElementById('menuBtn')&&0;
 const n=document.getElementById('nieve');
 for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.width=s.style.height=(3+Math.random()*5)+'px';n.appendChild(s)}
 </script>
-<div class="lb" id="lb"><div class="lb-card"><button class="lb-x" id="lbX" aria-label="Cerrar">×</button><div class="lb-fotos" id="lbFotos"></div><div class="lb-pts" id="lbPts"></div><div class="lb-txt"><h3 id="lbN"></h3><div class="pr" id="lbP"></div><p id="lbD"></p><button class="btn solid" style="margin:0;width:100%;border:0;cursor:pointer;font:inherit" id="lbAdd" type="button">Agregar al pedido</button><a class="mini" id="lbGo" target="_blank" rel="noopener">Pedir solo este por WhatsApp</a></div></div></div>
+<div class="lb" id="lb"><div class="lb-card"><button class="lb-x" id="lbX" aria-label="Cerrar">×</button><div class="lb-escena"><div class="lb-fotos" id="lbFotos"></div><div class="lb-pts" id="lbPts"></div></div><div class="lb-txt"><div class="lb-cat" id="lbC"></div><h3 id="lbN"></h3><div class="pr" id="lbP"></div><div class="lb-hoja" aria-hidden="true"></div><p id="lbD"></p><button class="btn solid" style="margin:0;width:100%;border:0;cursor:pointer;font:inherit" id="lbAdd" type="button">Agregar al pedido</button><a class="mini" id="lbGo" target="_blank" rel="noopener">Pedir solo este por WhatsApp</a></div></div></div>
 <button id="cartBar" type="button" hidden></button>
 <div class="lb" id="pd"><div class="lb-card"><button class="lb-x" id="pdX" aria-label="Cerrar">×</button><div class="pd-body" id="pdBody"></div></div></div>
 <div id="teToast"></div>
@@ -697,7 +697,8 @@ function abrir(p){
   const pts=$('lbPts');pts.innerHTML=(p.fotos&&p.fotos.length>1?p.fotos.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join(''):'');
   f.onscroll=()=>{const i=Math.round(f.scrollLeft/f.clientWidth);pts.querySelectorAll('i').forEach((e,k)=>e.classList.toggle('on',k===i))};
   f.scrollLeft=0;
-  $('lbN').textContent=p.nombre;$('lbP').textContent=precio(p);$('lbD').textContent=p.descripcion||'';
+  $('lbC').textContent=CATN[p.categoria]||'';$('lbN').textContent=p.nombre;$('lbP').textContent=precio(p);$('lbD').textContent=p.descripcion||'';$('lbD').hidden=!p.descripcion;
+  document.querySelector('#lb .lb-card').scrollTop=0;
   const add=$('lbAdd'),go=$('lbGo');add.hidden=go.hidden=!p.disponible;
   add.textContent=tx('cat_agregar','Agregar al pedido');go.href=wa(p);go.textContent=tx('cat_btn','Pedir solo este por WhatsApp');
   $('lb').classList.add('on');document.body.classList.add('lbabierto');
@@ -762,6 +763,34 @@ fetch(C.url+'/rest/v1/productos?select=*&visible=eq.true&order=orden.asc,creado.
 /* Portada en computador: linea fina alrededor del arco, igual que en celular y tablet */
 @media(min-width:861px){.hero-art::before{content:"";position:absolute;bottom:0;width:calc(min(34vw,430px) + 24px);height:calc(92% + 12px);border:1px solid var(--musgo);border-bottom:0;border-radius:999px 999px 0 0;opacity:.45;pointer-events:none}}
 @media(min-width:861px) and (max-width:1024px){.hero-art::before{width:calc(min(40vw,380px) + 24px)}}
+/* Ficha del producto: foto en arco sobre un fondo suave, texto tipo etiqueta */
+#lb .lb-card{overflow-x:hidden;padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+#lb .lb-escena{min-width:0;padding:22px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--f1b) 62%,var(--crema)) 0%,var(--crema) 96%)}
+#lb .lb-fotos{--w:min(66%,290px,36svh);background:transparent;padding:12px 0 26px}
+#lb .lb-fotos>*{flex:0 0 var(--w);min-width:0;max-width:var(--w);height:auto;align-self:flex-start;margin:0 calc((100% - var(--w))/2);aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 16px 16px;box-shadow:0 0 0 6px var(--crema),0 0 0 7px color-mix(in srgb,var(--musgo) 45%,transparent),0 20px 30px -14px rgba(40,30,15,.4)}
+#lb .lb-fotos>div{background:linear-gradient(160deg,var(--f1a),var(--f1b))}
+#lb .lb-pts{margin:-10px 0 8px}
+#lb .lb-txt{padding:4px 28px 0;text-align:center}
+#lb .lb-cat{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--musgo);margin-bottom:8px}
+#lb .lb-txt h3{font-size:2.15rem;line-height:1.12;margin-bottom:6px}
+#lb .lb-txt .pr{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;color:color-mix(in srgb,var(--arcilla) 66%,#000);margin:0}
+html[data-paleta="5"] #lb .lb-txt .pr{color:var(--arcilla)}
+#lb .lb-hoja{width:120px;height:15px;margin:14px auto;background:var(--musgo);opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#lb .lb-txt p{max-width:34ch;margin:0 auto 22px;line-height:1.75}
+#lb .lb-x{background:var(--crema);color:var(--bosque);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@keyframes lbSube{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+#lb.on .lb-card{animation:lbSube .55s cubic-bezier(.2,.8,.2,1) both}
+#lb.on .lb-fotos>*{animation:teIn 1s cubic-bezier(.33,.9,.4,1) 120ms both}
+#lb.on .lb-txt>*{animation:teInPC .8s cubic-bezier(.33,.9,.4,1) 260ms both}
+}
+@media(min-width:861px){
+#lb .lb-card{display:grid;grid-template-columns:1.05fr 1fr;width:min(920px,92vw);max-height:90vh;padding:0;overflow:hidden}
+#lb .lb-escena{display:flex;flex-direction:column;justify-content:center;padding:40px 0 24px;background:linear-gradient(160deg,color-mix(in srgb,var(--f1a) 80%,var(--crema)),color-mix(in srgb,var(--f1b) 75%,var(--crema)))}
+#lb .lb-fotos{--w:min(74%,340px,54vh)}
+#lb .lb-txt{display:flex;flex-direction:column;justify-content:center;padding:56px 44px;overflow:auto}
+#lb .lb-hoja{flex:none}
+}
 /* Computador: al bajar, el menu toma fondo para que el texto no se cruce con sus letras */
 @media(min-width:861px){nav{transition:background-color .45s,box-shadow .45s,color .6s}nav.baja{background-color:var(--crema);box-shadow:0 1px 0 color-mix(in srgb,var(--musgo) 28%,transparent)}}
 /* Coleccion: los tres arcos abiertos por abajo, como el de la portada (el catalogo no cambia) */
