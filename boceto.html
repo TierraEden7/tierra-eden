@@ -542,7 +542,7 @@ document.getElementById('menuBtn')&&0;
 const n=document.getElementById('nieve');
 for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.width=s.style.height=(3+Math.random()*5)+'px';n.appendChild(s)}
 </script>
-<div class="lb" id="lb"><div class="lb-card"><button class="lb-x" id="lbX" aria-label="Cerrar">×</button><div class="lb-escena"><div class="lb-fotos" id="lbFotos"></div><div class="lb-pts" id="lbPts"></div></div><div class="lb-txt"><div class="lb-cat" id="lbC"></div><h3 id="lbN"></h3><div class="pr" id="lbP"></div><div class="lb-hoja" aria-hidden="true"></div><p id="lbD"></p><button class="btn solid" style="margin:0;width:100%;border:0;cursor:pointer;font:inherit" id="lbAdd" type="button">Agregar al pedido</button><a class="mini" id="lbGo" target="_blank" rel="noopener">Pedir solo este por WhatsApp</a></div></div></div>
+<div class="lb" id="lb"><div class="lb-card"><button class="lb-x" id="lbX" aria-label="Cerrar">×</button><div class="lb-escena"><div class="lb-fotos" id="lbFotos"></div><div class="lb-pts" id="lbPts"></div></div><div class="lb-txt"><div class="lb-cat" id="lbC"></div><h3 id="lbN"></h3><div class="pr" id="lbP"></div><div class="lb-hoja" aria-hidden="true"></div><p id="lbD"></p><button class="btn solid" id="lbAdd" type="button">Agregar al pedido</button><a class="mini" id="lbGo" target="_blank" rel="noopener">Pedir solo este por WhatsApp</a></div></div></div>
 <button id="cartBar" type="button" hidden></button>
 <div class="lb" id="pd"><div class="lb-card"><button class="lb-x" id="pdX" aria-label="Cerrar">×</button><div class="pd-body" id="pdBody"></div></div></div>
 <div id="teToast"></div>
@@ -756,6 +756,7 @@ fetch(C.url+'/rest/v1/productos?select=*&visible=eq.true&order=orden.asc,creado.
 })();
 </script>
 <script>/* menu con fondo al bajar */(function(){var n=document.querySelector('nav');function m(){n.classList.toggle('baja',window.scrollY>10)}addEventListener('scroll',m,{passive:true});addEventListener('load',m);m()})()</script>
+<script>if(/[?&]boton=b\b/.test(location.search))document.documentElement.classList.add('boton-b')</script>
 <a id="volverAdmin" href="admin.html" hidden>← Administración</a>
 <style>
 #volverAdmin{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:65;background:var(--bosque);color:var(--crema);padding:11px 18px;border-radius:40px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:'Jost',sans-serif}
@@ -791,6 +792,12 @@ html[data-paleta="5"] #lb .lb-txt .pr{color:var(--arcilla)}
 #lb .lb-txt{display:flex;flex-direction:column;justify-content:center;padding:56px 44px;overflow:auto}
 #lb .lb-hoja{flex:none}
 }
+/* Boton de la ficha. A (normal): verde suave con anillo. B: solo contorno (?boton=b, mientras se decide) */
+#lb #lbAdd{display:block;align-self:center;min-width:250px;margin:5px auto 0;padding:14px 30px;font:inherit;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:40px;border:1px solid transparent;background:color-mix(in srgb,var(--musgo) 90%,var(--crema));color:var(--crema);box-shadow:0 0 0 4px var(--crema),0 0 0 5px color-mix(in srgb,var(--musgo) 45%,transparent);transition:background-color .35s,color .35s}
+#lb #lbAdd:hover{background:var(--musgo)}
+#lb #lbAdd[hidden]{display:none}
+html.boton-b #lb #lbAdd{background:transparent;color:var(--bosque);border-color:var(--bosque);box-shadow:none}
+html.boton-b #lb #lbAdd:hover{background:var(--bosque);color:var(--crema)}
 /* Computador: al bajar, el menu toma fondo para que el texto no se cruce con sus letras */
 @media(min-width:861px){nav{transition:background-color .45s,box-shadow .45s,color .6s}nav.baja{background-color:var(--crema);box-shadow:0 1px 0 color-mix(in srgb,var(--musgo) 28%,transparent)}}
 /* Coleccion: los tres arcos abiertos por abajo, como el de la portada (el catalogo no cambia) */
