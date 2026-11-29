@@ -537,7 +537,7 @@ html[data-paleta="5"] .lb-fotos img{filter:brightness(.9) saturate(1.03)}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
-document.querySelectorAll('nav ul a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth>860)return;e.preventDefault();const id=a.getAttribute('href'),el=id.length>1?document.querySelector(id):null;const b=document.body;b.classList.add('sin-anim');b.classList.remove('abierto');const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,el?(el.id==='catalogo'&&el.querySelector('.sec-t')?el.querySelector('.sec-t').getBoundingClientRect().top-28:el.getBoundingClientRect().top)+scrollY-56:0);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.remove('sin-anim');h.style.scrollBehavior=''}))}));
+document.querySelectorAll('nav ul a').forEach(a=>a.addEventListener('click',e=>{if(innerWidth>860)return;e.preventDefault();const id=a.getAttribute('href'),el=id.length>1?document.querySelector(id):null;const b=document.body;b.classList.add('sin-anim');b.classList.remove('abierto');const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,el?(el.id==='catalogo'&&el.querySelector('.sec-t')?el.querySelector('.sec-t').getBoundingClientRect().top-18:el.getBoundingClientRect().top)+scrollY-56:0);requestAnimationFrame(()=>requestAnimationFrame(()=>{b.classList.remove('sin-anim');h.style.scrollBehavior=''}))}));
 document.getElementById('menuBtn')&&0;
 const n=document.getElementById('nieve');
 for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.width=s.style.height=(3+Math.random()*5)+'px';n.appendChild(s)}
@@ -745,7 +745,7 @@ window.teRenderCat=function(){
 };
 document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',e=>{cat=a.dataset.cat;window.teAnim=true;if(window.teRenderCat)teRenderCat();
   if(a.closest('nav')||$('catalogo').hidden||innerWidth>860)return;
-  e.preventDefault();const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,$('catalogo').querySelector('.sec-t').getBoundingClientRect().top-28+scrollY-56);requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.scrollBehavior=''}));
+  e.preventDefault();const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,$('catalogo').querySelector('.sec-t').getBoundingClientRect().top-18+scrollY-56);requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.scrollBehavior=''}));
 }));
 document.querySelectorAll('[data-menu]').forEach(a=>a.addEventListener('click',e=>{if($('catalogo').hidden){e.preventDefault();const s=$('productos');if(s)s.scrollIntoView({behavior:'smooth'})}}));
 try{const c=JSON.parse(localStorage.getItem('teProd')||'null');if(c){P=c;teRenderCat()}}catch(e){}
@@ -765,14 +765,14 @@ fetch(C.url+'/rest/v1/productos?select=*&visible=eq.true&order=orden.asc,creado.
 #productos .prod .foto,#productos .prod:hover .foto{border-radius:200px 200px 0 0;clip-path:inset(-12px -12px 0 -12px)}
 /* Cabecera del catalogo: adorno de hoja y pestanas tipo revista */
 #catalogo .sec-t{margin-bottom:0}
-#catalogo .sec-t::after{content:"";display:block;width:150px;height:18px;margin:24px auto 0;background:var(--musgo);opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat}
-#catalogo .cat-chips{flex-wrap:nowrap;justify-content:safe center;gap:34px;width:max-content;max-width:100%;margin:22px auto 48px;overflow-x:auto;scrollbar-width:none}
+#catalogo .sec-t::after{content:"";display:block;width:150px;height:18px;margin:30px auto 0;background:var(--musgo);opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 18'%3E%3Cpath d='M0 9h58M92 9h58' stroke='black' stroke-width='1'/%3E%3Cpath d='M63 14C64 6 73 2 87 3C86 13 76 17 63 14Z'/%3E%3C/svg%3E") center/contain no-repeat}
+#catalogo .cat-chips{flex-wrap:nowrap;justify-content:safe center;gap:34px;width:max-content;max-width:100%;margin:28px auto 72px;overflow-x:auto;scrollbar-width:none}
 #catalogo .cat-chips::-webkit-scrollbar{display:none}
 #catalogo .cat-chips button{flex:none;position:relative;border:0;border-radius:0;background:transparent;color:var(--musgo);padding:8px 2px 11px;font-size:.74rem;letter-spacing:.18em;white-space:nowrap}
 #catalogo .cat-chips button::after{content:"";position:absolute;left:50%;right:50%;bottom:2px;height:2px;border-radius:2px;background:var(--arcilla);transition:left .35s,right .35s}
 #catalogo .cat-chips button.on{background:transparent;color:var(--bosque);font-weight:500}
 #catalogo .cat-chips button.on::after{left:0;right:0}
-@media (max-width:860px){#catalogo .sec-t::after{margin-top:20px}#catalogo .cat-chips{gap:24px;margin:18px auto 36px}#catalogo .cat-chips button{font-size:.68rem;letter-spacing:.14em}}
+@media (max-width:860px){#catalogo .sec-t .kicker{margin-bottom:16px}#catalogo .sec-t::after{margin-top:25px}#catalogo .cat-chips{gap:24px;margin:23px auto 58px}#catalogo .cat-chips button{font-size:.68rem;letter-spacing:.14em}}
 @keyframes teIn{0%{opacity:0;transform:translateY(26px) scale(.965);filter:blur(6px)}60%{opacity:1;filter:blur(0)}80%{transform:translateY(-3px) scale(1.004)}100%{opacity:1;transform:none;filter:none}}
 @keyframes teInPC{0%{opacity:0;transform:translateY(16px) scale(.985);filter:blur(3px)}60%{opacity:1;filter:blur(0)}82%{transform:translateY(-1.5px) scale(1.002)}100%{opacity:1;transform:none;filter:none}}
 @keyframes teImg{from{transform:scale(1.09)}to{transform:scale(1)}}
