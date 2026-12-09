@@ -95,6 +95,7 @@ select{width:100%;padding:14px;border:1px solid var(--linea);border-radius:12px;
 .pr .th img{width:100%;height:100%;object-fit:cover}
 .pr .in{flex:1;min-width:0;cursor:pointer}
 .pr .in b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--bosque);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .in .k{display:block;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--musgo);margin-bottom:1px}
 .pr .in small{display:block;font-size:.8rem;color:#8a7f6a}
 .pr .in small.ok{color:var(--ok)}.pr .in small.ag{color:var(--arcilla)}.pr .in small.oc{color:var(--mal)}
 .pr .mv{display:flex;flex-direction:column;gap:4px}
@@ -244,7 +245,7 @@ select{width:100%;padding:14px;border:1px solid var(--linea);border-radius:12px;
     <label class="c" for="pe_precio">Precio (vacío = “Consultar precio”)</label>
     <input type="text" id="pe_precio" inputmode="decimal" placeholder="Ej.: 5.50">
     <label class="c" for="pe_cat">Categoría</label>
-    <select id="pe_cat"><option value="jabones">Jabones</option><option value="velas">Velas</option><option value="cajas">Cajas de regalo</option><option value="otros">Otros</option></select>
+    <select id="pe_cat"><option value="jabones">Jabones</option><option value="ceramicas">Cerámica gres</option><option value="velas">Velas</option><option value="cajas">Cajas de regalo</option><option value="otros">Otros</option></select>
     <div class="sw2" style="margin-top:14px"><span><b>Disponible</b> (si lo apagas dice “Agotado”)</span><input type="checkbox" id="pe_disp"></div>
     <div class="sw2"><span><b>Mostrar en la página</b></span><input type="checkbox" id="pe_vis"></div>
     <label class="c">Fotos (la primera es la principal)</label>
@@ -502,7 +503,7 @@ async function abrirUsuarios(){
 }
 
 /* ---- productos y fotos ---- */
-const CATN={jabones:'Jabones',velas:'Velas',cajas:'Cajas de regalo',otros:'Otros'};
+const CATN={jabones:'Jabones',ceramicas:'Cerámica gres',velas:'Velas',cajas:'Cajas de regalo',otros:'Otros'};
 let prods=[],pe=null,peNuevo=false,peBorrar=[];
 function uuid(){return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=crypto.getRandomValues(new Uint8Array(1))[0]&15;return(c==='x'?r:(r&3|8)).toString(16)})}
 function precioTxt(p){return p==null?'Consultar precio':(ajustes.moneda||'$')+Number(p).toLocaleString('es',{minimumFractionDigits:0,maximumFractionDigits:2})}
@@ -515,13 +516,15 @@ async function abrirProductos(){
   $('#barraNuevo').hidden=!perfil.p_productos;
   ir('productos');
 }
+const SINGA={jabones:'Jabón',ceramicas:'Cerámica gres',velas:'Vela',cajas:'Caja de regalo',otros:''};
+function nombreCortoA(p){const n=String(p.nombre||'').trim();const q={jabones:/^jab[oó]n(es)?\s+(de\s+|del\s+)?/i,ceramicas:/^cer[aá]micas?(\s+gres)?\s+(de\s+|del\s+)?/i,velas:/^velas?\s+(de\s+|del\s+)?/i,cajas:/^cajas?\s+(de\s+regalo\s+|de\s+|del\s+)?/i}[p.categoria];if(!q)return n;const r=n.replace(q,'').trim();return r.length>=2?r.charAt(0).toUpperCase()+r.slice(1):n}
 function dibujarProds(){
   const c=$('#listaProd');c.innerHTML='';
   if(!prods.length)c.innerHTML='<p class="sub">Todavía no hay productos. Pulsa “Nuevo producto”.</p>';
   prods.forEach((p,i)=>{
     const d=document.createElement('div');d.className='pr';
-    const est=!p.visible?['oc','Oculto']:p.disponible?['ok','Disponible']:['ag','Agotado'];
-    d.innerHTML='<div class="th">'+(p.fotos[0]?'<img src="'+esc(p.fotos[0])+'" alt="">':'❀')+'</div><div class="in"><b>'+esc(p.nombre)+'</b><small>'+esc(precioTxt(p.precio))+' · '+esc(CATN[p.categoria]||p.categoria)+'</small><small class="'+est[0]+'">'+est[1]+'</small></div>'+
+    const est=!p.visible?['oc','Oculto']:p.disponible?null:['ag','Agotado'];
+    d.innerHTML='<div class="th">'+(p.fotos[0]?'<img src="'+esc(p.fotos[0])+'" alt="">':'❀')+'</div><div class="in"><span class="k">'+esc(SINGA[p.categoria]||CATN[p.categoria]||p.categoria)+'</span><b>'+esc(nombreCortoA(p))+'</b><small>'+esc(precioTxt(p.precio))+'</small>'+(est?'<small class="'+est[0]+'">'+est[1]+'</small>':'')+'</div>'+
       (perfil.p_productos?'<div class="mv"><button type="button" aria-label="Subir">▲</button><button type="button" aria-label="Bajar">▼</button></div>':'');
     d.querySelector('.th').onclick=d.querySelector('.in').onclick=()=>editarProd(p);
     if(perfil.p_productos){const [su,ba]=d.querySelectorAll('.mv button');su.onclick=()=>mover(i,-1);ba.onclick=()=>mover(i,1)}

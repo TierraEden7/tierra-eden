@@ -4,6 +4,7 @@
 window.TE_TEXTOS = [
  {g:'Menú', k:'menu_1', m:18, l:'Enlace 1 (lleva a los jabones)', t:'linea', def:'Jabones'},
  {g:'Menú', k:'menu_5', m:18, l:'Enlace 2 (lleva a las velas)', t:'linea', def:'Velas'},
+ {g:'Menú', k:'menu_7', m:18, l:'Enlace (lleva a la cerámica gres)', t:'linea', def:'Cerámica gres'},
  {g:'Menú', k:'menu_6', m:18, l:'Enlace 3 (catálogo completo)', t:'linea', def:'Ver todo'},
  {g:'Menú', k:'menu_2', m:18, l:'Enlace 4', t:'linea', def:'Ingredientes'},
  {g:'Menú', k:'menu_3', m:18, l:'Enlace 5', t:'linea', def:'Para regalar'},
