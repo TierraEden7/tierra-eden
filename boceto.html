@@ -1032,5 +1032,19 @@ body.esadmin .pal{bottom:calc(70px + env(safe-area-inset-bottom))}
 /* Solo para quien tiene la sesion del administrador abierta: boton para volver al panel */
 try{if(/[?&](cliente|app)\b/.test(location.search)||matchMedia('(display-mode: standalone)').matches)throw 0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)){const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&s.user&&(!s.expires_at||s.expires_at*1000>Date.now()-86400000)){document.getElementById('volverAdmin').hidden=false;document.body.classList.add('esadmin');break}}}}catch(e){}
 </script>
+<style id="portada-suave">
+/* Portada mas suave: arco claro, jabonera mas grande, aroma sutil, burbujas por los costados (anterior: v60) */
+html.portada-b .hero-art .arco{background:linear-gradient(180deg,color-mix(in srgb,var(--arco1) 55%,var(--crema)),color-mix(in srgb,var(--arco2) 52%,var(--lino)))}
+html.portada-b .hero-art svg.escena{overflow:visible;transform:scale(1.2);transform-origin:50% 95%}
+.escena .aroma{stroke-width:1!important}
+.escena .aroma path{animation-name:aromaS}
+.escena .aroma path:nth-child(3){display:none}
+@keyframes aromaS{0%{opacity:0;transform:translateY(10px)}35%{opacity:.28}100%{opacity:0;transform:translateY(-16px)}}
+html.portada-b .hero p{color:var(--tinta);font-weight:400}
+html.burbujas .copos i:nth-child(odd){left:calc(1% + var(--j,0%))!important}
+html.burbujas .copos i:nth-child(even){left:94%!important}
+html.burbujas .copos i:nth-child(4n+1){--j:2%}
+html.burbujas .copos i:nth-child(4n){left:90%!important}
+</style>
 </body>
 </html>
