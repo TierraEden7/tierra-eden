@@ -446,7 +446,7 @@ html[data-paleta="5"] .lb-fotos img{filter:brightness(.9) saturate(1.03)}
 <section id="productos">
   <div class="sec-t rev"><div class="kicker" data-t="col_kicker">La colección</div><h2 data-t="col_titulo" data-r="rico">Cuatro maneras de <em>sentir</em> la tierra</h2></div>
   <div class="prods">
-    <article class="prod rev">
+    <article class="prod rev" data-colec="jabones">
       <div class="foto f1">
         <svg viewBox="0 0 200 200" fill="none">
 <defs>
@@ -474,7 +474,7 @@ html[data-paleta="5"] .lb-fotos img{filter:brightness(.9) saturate(1.03)}
       </div>
       <h3 data-t="prod1_nombre">Jabones</h3><p data-t="prod1_desc">Aceites vegetales, arcillas y hierbas. Espuma suave, aroma sutil, piel agradecida.</p><a class="mas" href="#catalogo" data-cat="jabones" data-t="prod1_enlace">Ver jabones</a>
     </article>
-    <article class="prod rev">
+    <article class="prod rev" data-colec="ceramicas">
       <div class="foto f4">
         <svg viewBox="0 0 200 200" fill="none">
 <defs>
@@ -503,7 +503,7 @@ html[data-paleta="5"] .lb-fotos img{filter:brightness(.9) saturate(1.03)}
       </div>
       <h3 data-t="prod4_nombre">Cerámica gres</h3><p data-t="prod4_desc">Piezas de gres hechas a mano: quemadores, jaboneras y más. Cada una es única, con su esmalte y sus motas.</p><a class="mas" href="#catalogo" data-cat="ceramicas" data-t="prod4_enlace" id="verCeramica" hidden>Ver cerámica</a>
     </article>
-    <article class="prod rev">
+    <article class="prod rev" data-colec="velas">
       <div class="foto f2">
         <svg viewBox="0 0 200 250" fill="none">
 <defs>
@@ -532,7 +532,7 @@ html[data-paleta="5"] .lb-fotos img{filter:brightness(.9) saturate(1.03)}
       </div>
       <h3 data-t="prod2_nombre">Velas</h3><p data-t="prod2_desc">Cera natural y mecha de algodón. Una luz cálida que convierte cualquier rincón en refugio.</p><a class="mas" href="#catalogo" data-cat="velas" data-t="prod2_enlace">Ver velas</a>
     </article>
-    <article class="prod rev">
+    <article class="prod rev" data-colec="cajas">
       <div class="foto f3">
         <svg viewBox="0 0 200 210" fill="none">
 <defs>
@@ -678,6 +678,7 @@ addEventListener('resize',ajustaArco);addEventListener('load',ajustaArco);if(doc
 const C=window.TE_CONFIG;if(!C)return;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rico=s=>esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+function colec(){const oc=((window.TE_AJ||{}).categorias_ocultas||'').split(',').filter(Boolean);const cont=document.querySelector('#productos .prods');if(!cont)return;let n=0;cont.querySelectorAll('.prod[data-colec]').forEach(a=>{const h=oc.includes(a.dataset.colec);a.style.display=h?'none':'';a.classList.remove('v1','v2','v3','v4');if(!h)a.classList.add('v'+(++n))});cont.dataset.n=n;const t=document.querySelector('#productos h2'),w={1:'Una manera',2:'Dos maneras',3:'Tres maneras',4:'Cuatro maneras'}[n];if(t&&w)t.innerHTML=t.innerHTML.replace(/^(Una manera|Dos maneras|Tres maneras|Cuatro maneras)/,w)}
 function textos(m){window.TE_T=m;
   document.querySelectorAll('[data-t]').forEach(el=>{
     const v=m[el.dataset.t];if(v===undefined||v==='')return;
@@ -688,7 +689,7 @@ function textos(m){window.TE_T=m;
     else el.textContent=v;
   });
   if(m.hero_kicker){kt=m.hero_kicker;setPal(document.documentElement.dataset.paleta||'1')}
-  if(window.teRenderCat)teRenderCat();
+  colec();if(window.teRenderCat)teRenderCat();
 }
 function ajustes(a){window.TE_AJ=a;
   const num=(a.whatsapp||'').replace(/\D/g,'');
@@ -696,7 +697,7 @@ function ajustes(a){window.TE_AJ=a;
   const r=a.instagram,f=a.facebook,c=a.correo;
   const set=(k,h)=>{const el=document.querySelector('[data-red="'+k+'"]');if(!el)return;if(h){el.href=h;el.target='_blank';el.rel='noopener'}};
   set('instagram',r);set('facebook',f);set('correo',c?'mailto:'+c:'');
-  if(!PREVIEW&&/^[1-6]$/.test(a.paleta||''))setPal(a.paleta);if(window.teRenderCat)teRenderCat();
+  if(!PREVIEW&&/^[1-6]$/.test(a.paleta||''))setPal(a.paleta);colec();if(window.teRenderCat)teRenderCat();
 }
 const get=t=>fetch(C.url+'/rest/v1/'+t+'?select=clave,valor',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():[]).catch(()=>[]);
 const mapa=l=>Object.fromEntries(l.map(x=>[x.clave,x.valor]));
@@ -719,6 +720,7 @@ function nombreCorto(p){const n=String(p.nombre||'').trim();const q={jabones:/^j
 const tx=(k,d)=>((window.TE_T||{})[k])||d;
 const $=id=>document.getElementById(id);
 const HOJA='<svg viewBox="0 0 60 80" width="46" fill="none"><path d="M30 76C28 52 31 28 30 6" stroke="currentColor" stroke-width="1.6"/><path d="M30 56C14 52 8 40 10 28c14 3 20 14 20 28ZM30 36C46 32 52 20 48 8 34 12 30 24 30 36Z" fill="currentColor" opacity=".55"/></svg>';
+let PT=[];
 let cat='todos',P=[],cart=[],F={n:'',t:'',e:'retiro',d:'',o:''},vista='carrito',gracias=null;
 try{cart=JSON.parse(localStorage.getItem('teCarrito')||'[]')}catch(e){}
 function dinero(n){const A=window.TE_AJ||{};return (A.moneda||'$')+Number(n).toLocaleString('es',{minimumFractionDigits:0,maximumFractionDigits:2})}
@@ -811,8 +813,9 @@ $('lbAdd').onclick=()=>{if(lbProd){agregar(lbProd.id);cerrar()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();cerrarPedido()}});
 let primera=true,tok=0,obs=null,tm=0;
 window.teRenderCat=function(){
+  const oc=((window.TE_AJ||{}).categorias_ocultas||'').split(',').filter(Boolean);P=PT.filter(p=>!oc.includes(p.categoria));
   const sec=$('catalogo');
-  if(!P.length){sec.hidden=true;barra();return}
+  if(!P.length){document.querySelectorAll('[data-menu]').forEach(a=>{if(oc.includes(a.dataset.cat))a.parentElement.style.display='none'});sec.hidden=true;barra();return}
   sec.hidden=false;
   const ORD=['jabones','ceramicas','velas','cajas','otros'],cats=[...new Set(P.map(p=>p.categoria))].sort((x,y)=>(ORD.indexOf(x)<0?9:ORD.indexOf(x))-(ORD.indexOf(y)<0?9:ORD.indexOf(y)));
   const vc=document.getElementById('verCeramica');if(vc)vc.hidden=!cats.includes('ceramicas');
@@ -851,9 +854,9 @@ document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',e=
   e.preventDefault();const h=document.documentElement;h.style.scrollBehavior='auto';window.scrollTo(0,$('catalogo').querySelector('.sec-t').getBoundingClientRect().top-18+scrollY-56);requestAnimationFrame(()=>requestAnimationFrame(()=>{h.style.scrollBehavior=''}));
 }));
 document.querySelectorAll('[data-menu]').forEach(a=>a.addEventListener('click',e=>{if($('catalogo').hidden){e.preventDefault();const s=$('productos');if(s)s.scrollIntoView({behavior:'smooth'})}}));
-try{const c=JSON.parse(localStorage.getItem('teProd')||'null');if(c){P=c;teRenderCat()}}catch(e){}
+try{const c=JSON.parse(localStorage.getItem('teProd')||'null');if(c){PT=c;teRenderCat()}}catch(e){}
 fetch(C.url+'/rest/v1/productos?select=*&visible=eq.true&order=orden.asc,creado.asc',{headers:{apikey:C.key}}).then(r=>r.ok?r.json():null).then(d=>{
-  if(!d)return;P=d;try{localStorage.setItem('teProd',JSON.stringify(d))}catch(e){}teRenderCat();
+  if(!d)return;PT=d;try{localStorage.setItem('teProd',JSON.stringify(d))}catch(e){}teRenderCat();
 }).catch(()=>{});
 })();
 </script>
@@ -940,6 +943,8 @@ html.burbujas .copos i,html.burbujas .nieve i{background:radial-gradient(circle 
 nav .logo,nav ul a{white-space:nowrap}
 @media(min-width:861px) and (max-width:1180px){nav ul{gap:16px;font-size:.68rem;letter-spacing:.12em}nav .logo{font-size:1.3rem;letter-spacing:.14em}}
 @media(min-width:861px) and (max-width:1060px){nav{padding-left:3vw;padding-right:3vw}nav ul{gap:11px;font-size:.64rem;letter-spacing:.07em}nav .logo{font-size:1.15rem;letter-spacing:.1em}}
+/* Coleccion con una categoria oculta: tres columnas y escalonado propio */
+@media(min-width:1140px){.prods[data-n="3"]{grid-template-columns:repeat(3,1fr);max-width:1040px}.prods[data-n="3"] .prod{margin-top:0!important}.prods[data-n="3"] .prod.v2{margin-top:60px!important}.prods[data-n="3"] .prod.v3{margin-top:20px!important}}
 /* Computador: al bajar, el menu toma fondo para que el texto no se cruce con sus letras */
 @media(min-width:861px){nav{transition:background-color .45s,box-shadow .45s,color .6s}nav.baja{background-color:var(--crema);box-shadow:0 1px 0 color-mix(in srgb,var(--musgo) 28%,transparent)}}
 /* Coleccion: los tres arcos abiertos por abajo, como el de la portada (el catalogo no cambia) */

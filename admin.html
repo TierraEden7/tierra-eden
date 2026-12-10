@@ -231,6 +231,7 @@ select{width:100%;padding:14px;border:1px solid var(--linea);border-radius:12px;
   <section class="pantalla" id="productos" hidden>
     <h2>Productos y fotos</h2>
     <p class="sub">Toca un producto para editarlo. Las flechas cambian el orden en que se muestran.</p>
+    <div class="tarjeta" id="catsVis" style="margin-bottom:16px" hidden></div>
     <div id="listaProd"></div>
     <div class="barra" id="barraNuevo"><button class="btn" id="nuevoProd">+ Nuevo producto</button></div>
   </section>
@@ -518,12 +519,30 @@ async function abrirProductos(){
 }
 const SINGA={jabones:'Jabón',ceramicas:'Cerámica gres',velas:'Vela',cajas:'Caja de regalo',otros:''};
 function nombreCortoA(p){const n=String(p.nombre||'').trim();const q={jabones:/^jab[oó]n(es)?\s+(de\s+|del\s+)?/i,ceramicas:/^cer[aá]micas?(\s+gres)?\s+(de\s+|del\s+)?/i,velas:/^velas?\s+(de\s+|del\s+)?/i,cajas:/^cajas?\s+(de\s+regalo\s+|de\s+|del\s+)?/i}[p.categoria];if(!q)return n;const r=n.replace(q,'').trim();return r.length>=2?r.charAt(0).toUpperCase()+r.slice(1):n}
+/* ---- categorias que ven los clientes (se pueden ocultar sin borrar nada) ---- */
+const CATS_ORDEN=['jabones','ceramicas','velas','cajas','otros'];
+function ocultasA(){return (ajustes.categorias_ocultas||'').split(',').filter(Boolean)}
+function dibujarCats(){
+  const c=$('#catsVis');if(!c)return;
+  if(!perfil.p_textos){c.hidden=true;return}
+  c.hidden=false;const oc=ocultasA();
+  const filas=CATS_ORDEN.filter(k=>k!=='otros'||oc.includes(k)||prods.some(p=>p.categoria===k)).map(k=>{const n=prods.filter(p=>p.categoria===k).length;return '<div class="sw2"><span><b>'+esc(CATN[k]||k)+'</b> <small style="color:#8a7f6a">'+n+' producto'+(n===1?'':'s')+'</small></span><input type="checkbox" data-k="'+k+'"'+(oc.includes(k)?'':' checked')+' aria-label="Mostrar '+esc(CATN[k]||k)+'"></div>'}).join('');
+  c.innerHTML='<h3 style="font-family:\'Cormorant Garamond\',serif;font-weight:500;font-size:1.25rem;color:var(--bosque)">Categorías que ven los clientes</h3><p class="sub" style="margin:4px 0 6px;font-size:.84rem">Apaga una para ocultarla en la página. No se borra nada: vuelve a encenderla cuando quieras.</p>'+filas;
+  c.querySelectorAll('input').forEach(i=>i.onchange=async()=>{
+    const nuevas=ocultasA().filter(x=>x!==i.dataset.k);if(!i.checked)nuevas.push(i.dataset.k);
+    i.disabled=true;
+    const {error}=await sb.from('ajustes').upsert({clave:'categorias_ocultas',valor:nuevas.join(','),actualizado:new Date().toISOString()},{onConflict:'clave'});
+    i.disabled=false;
+    if(error){i.checked=!i.checked;toast('No se pudo guardar: '+error.message,true);return}
+    ajustes.categorias_ocultas=nuevas.join(',');toast(i.checked?CATN[i.dataset.k]+' visible ✓':CATN[i.dataset.k]+' oculta ✓');dibujarProds();
+  });
+}
 function dibujarProds(){
-  const c=$('#listaProd');c.innerHTML='';
+  const c=$('#listaProd');c.innerHTML='';dibujarCats();
   if(!prods.length)c.innerHTML='<p class="sub">Todavía no hay productos. Pulsa “Nuevo producto”.</p>';
   prods.forEach((p,i)=>{
     const d=document.createElement('div');d.className='pr';
-    const est=!p.visible?['oc','Oculto']:p.disponible?null:['ag','Agotado'];
+    const est=ocultasA().includes(p.categoria)?['oc','Categoría oculta']:!p.visible?['oc','Oculto']:p.disponible?null:['ag','Agotado'];
     d.innerHTML='<div class="th">'+(p.fotos[0]?'<img src="'+esc(p.fotos[0])+'" alt="">':'❀')+'</div><div class="in"><span class="k">'+esc(SINGA[p.categoria]||CATN[p.categoria]||p.categoria)+'</span><b>'+esc(nombreCortoA(p))+'</b><small>'+esc(precioTxt(p.precio))+'</small>'+(est?'<small class="'+est[0]+'">'+est[1]+'</small>':'')+'</div>'+
       (perfil.p_productos?'<div class="mv"><button type="button" aria-label="Subir">▲</button><button type="button" aria-label="Bajar">▼</button></div>':'');
     d.querySelector('.th').onclick=d.querySelector('.in').onclick=()=>editarProd(p);
