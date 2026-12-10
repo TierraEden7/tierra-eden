@@ -1053,5 +1053,20 @@ html[data-paleta="5"].portada-b .arco::before{content:"";position:absolute;z-ind
 html[data-paleta="5"].portada-b .arco::after{background:radial-gradient(ellipse 62% 17% at 50% 85%,rgba(240,196,110,.42),transparent 72%),radial-gradient(circle at 50% 74%,rgba(240,196,110,.16),transparent 38%)}
 html[data-paleta="5"].portada-b svg.escena circle[fill="url(#esHalo3)"]{opacity:.28}
 </style>
+<style id="mas-aire">
+/* Mas aire: arcos mas angostos y separados, sin doble linea, piezas mas pequenas, menos burbujas */
+#productos .prod .foto,#productos .prod:hover .foto{box-shadow:none;clip-path:none;max-width:262px;margin-left:auto;margin-right:auto}
+#productos .prod .foto svg{width:62%;filter:drop-shadow(0 8px 14px rgba(40,30,15,.10))}
+#productos .sec-t{margin-bottom:96px}
+#productos .prod h3{margin-top:36px}
+#productos .prod p{line-height:1.85;max-width:250px}
+#productos .prod .mas{margin-top:22px}
+@media(min-width:1140px){.prods[data-n="3"]{max-width:1060px;column-gap:90px}.prods[data-n="3"] .prod.v1{margin-top:36px!important}.prods[data-n="3"] .prod.v2{margin-top:0!important}.prods[data-n="3"] .prod.v3{margin-top:36px!important}}
+@media(max-width:860px){section#productos{padding-top:104px;padding-bottom:104px}.prods{gap:108px}#productos .prod .foto,#productos .prod:hover .foto{max-width:236px}#productos .sec-t{margin-bottom:72px}}
+.blob{opacity:.26!important}
+html.burbujas .copos i:nth-child(n+8){display:none}
+@media(max-width:860px){html.burbujas .copos i:nth-child(n+5){display:none}}
+.hero-art::before{opacity:.22!important}
+</style>
 </body>
 </html>
