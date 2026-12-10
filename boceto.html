@@ -1144,5 +1144,18 @@ addEventListener('resize',ajustar);addEventListener('load',ajustar);setTimeout(a
 if(window.ResizeObserver)new ResizeObserver(ajustar).observe(art);
 })();
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="teLuna" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.55 0.035 0 0 0  0.009 0.62 0.018 0 0  0.009 0.045 0.61 0 0.012  0 0 0 1 0"/></filter>
+</svg>
+<style id="noche-niebla">
+/* Noche de Eden: luz de luna sobre los objetos y letra color niebla (sin blancos que encandilen) */
+html[data-paleta="5"]{--bosque:#A6C3D1;--tinta:#8FA6B1;--arcilla:#CB9A86}
+html[data-paleta="5"] .hero-art svg.vela,html[data-paleta="5"] .hero-art>.hojas{filter:url(#teLuna)!important}
+html[data-paleta="5"] .hero .btn.solid{background:#9FADAE;border-color:#9FADAE;color:#17201c}
+/* La seccion de regalo tambien de noche: fondo hondo, resplandor tenue y la caja en penumbra */
+html[data-paleta="5"] #regalo .caja{background:radial-gradient(circle at 50% 74%,rgba(214,190,140,.16),transparent 46%),linear-gradient(180deg,#16212A 0%,#25363A 68%,#33403A 100%)}
+html[data-paleta="5"] #regalo .caja>svg{filter:url(#teLuna) drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+html[data-paleta="5"] #regalo .nieve i{opacity:.35}
+</style>
 </body>
 </html>
