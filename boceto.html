@@ -1105,7 +1105,8 @@ html[data-paleta="5"] .hero .blob{opacity:.12!important}
 </style>
 <style id="mas-aire">
 /* Mas aire: arcos mas angostos y separados, sin doble linea, piezas mas pequenas, menos burbujas */
-#productos .prod .foto,#productos .prod:hover .foto{box-shadow:none;clip-path:none;max-width:262px;margin-left:auto;margin-right:auto}
+/* marco fino abierto por abajo, como el de la portada: une cada arco con su texto */
+#productos .prod .foto,#productos .prod:hover .foto{box-shadow:0 0 0 8px var(--crema),0 0 0 9px color-mix(in srgb,var(--musgo) 34%,transparent);clip-path:inset(-12px -12px 0 -12px);max-width:262px;margin-left:auto;margin-right:auto}
 #productos .prod .foto svg{width:62%;filter:drop-shadow(0 8px 14px rgba(40,30,15,.10))}
 #productos .sec-t{margin-bottom:96px}
 #productos .prod h3{margin-top:36px}
