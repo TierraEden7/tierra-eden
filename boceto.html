@@ -1093,11 +1093,15 @@ html.burbujas .copos i:nth-child(4n+1){--j:2%}
 html.burbujas .copos i:nth-child(4n){left:90%!important}
 </style>
 <style id="noche-eden">
-/* Noche de Eden: cielo nocturno con luna fina y luciernagas; la luz se apoya bajo la jabonera */
-html[data-paleta="5"].portada-b .hero-art .arco{background:linear-gradient(180deg,#14211F 0%,#1F3130 46%,#3A4232 78%,#51492F 100%);box-shadow:0 30px 60px -24px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.13)}
-html[data-paleta="5"].portada-b .arco::before{content:"";position:absolute;z-index:1;top:17%;left:62%;width:30px;height:30px;border-radius:50%;box-shadow:-8px 6px 0 0 #F2E5C2,-150px 18px 0 -14px rgba(242,229,194,.75),-108px -22px 0 -14.2px rgba(242,229,194,.6),-62px 52px 0 -14.4px rgba(242,229,194,.5),44px 70px 0 -14.2px rgba(242,229,194,.65),-178px 96px 0 -14.4px rgba(242,229,194,.45),24px -34px 0 -14.4px rgba(242,229,194,.5),-34px 112px 0 -13.8px rgba(255,214,130,.6),58px 150px 0 -13.8px rgba(255,214,130,.55),-158px 168px 0 -13.8px rgba(255,214,130,.5)}
-html[data-paleta="5"].portada-b .arco::after{background:radial-gradient(ellipse 62% 17% at 50% 85%,rgba(240,196,110,.42),transparent 72%),radial-gradient(circle at 50% 74%,rgba(240,196,110,.16),transparent 38%)}
-html[data-paleta="5"].portada-b svg.escena circle[fill="url(#esHalo3)"]{opacity:.28}
+/* Noche de Eden (hora azul): luna fina y pequena, pocas estrellas, sin halo; la luz solo se posa sobre la repisa */
+html[data-paleta="5"] .hero-art .arco{background:linear-gradient(180deg,#16212A 0%,#1B2930 34%,#25363A 60%,#33423F 80%,#3E4640 100%);box-shadow:0 28px 54px -28px rgba(0,0,0,.55),inset 0 0 0 1px rgba(236,229,210,.08)}
+html[data-paleta="5"] .hero-art .arco::before{content:"";position:absolute;z-index:1;top:9.5%;left:66%;width:17px;height:17px;border-radius:50%;box-shadow:-3.5px 2.5px 0 0 rgba(240,232,208,.82),-128px 16px 0 -7.8px rgba(240,232,208,.5),-74px -9px 0 -8px rgba(240,232,208,.34),-150px 92px 0 -8px rgba(240,232,208,.26),34px 78px 0 -7.9px rgba(240,232,208,.36),-96px 52px 0 -8.1px rgba(240,232,208,.24);filter:drop-shadow(0 0 7px rgba(240,232,208,.28))}
+html[data-paleta="5"] .hero-art .arco::after{animation:none;background:radial-gradient(ellipse 70% 12% at 50% 81%,rgba(214,190,140,.13),transparent 75%)}
+html[data-paleta="5"] .hero-art svg circle[fill="url(#fH)"],html[data-paleta="5"] .hero-art svg circle[fill="url(#esHalo3)"]{display:none}
+html[data-paleta="5"] .hero-art svg.vela{filter:brightness(.9) saturate(.9) drop-shadow(0 8px 12px rgba(0,0,0,.28))}
+html[data-paleta="5"].pf-repisa body .hero-art .arco .repisa{background:linear-gradient(180deg,rgba(214,196,154,.38) 0 1px,#3a3a2e 1px,#2a2c23 100%)}
+html[data-paleta="5"] .hero-art::before{opacity:.18!important}
+html[data-paleta="5"] .hero .blob{opacity:.12!important}
 </style>
 <style id="mas-aire">
 /* Mas aire: arcos mas angostos y separados, sin doble linea, piezas mas pequenas, menos burbujas */
