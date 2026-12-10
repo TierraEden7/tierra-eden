@@ -196,6 +196,7 @@ select{width:100%;padding:14px;border:1px solid var(--linea);border-radius:12px;
   <section class="pantalla" id="apariencia" hidden>
     <h2>Apariencia</h2>
     <p class="sub">Elige la paleta de colores que verán todos los clientes. Puedes cambiarla cuando quieras, por ejemplo la navideña en diciembre.</p>
+    <div class="tarjeta" id="portadaSel" style="margin-bottom:18px" hidden></div>
     <div class="pals" id="pals"></div>
     <a class="enlace" id="verPaleta" href="#">Probar esta paleta en la página (sin aplicarla) ↗</a>
     <div class="barra"><button class="btn" id="aplicarPaleta">Aplicar a la página</button></div>
@@ -444,7 +445,23 @@ async function leerAjustes(){
   ajustes=Object.fromEntries((data||[]).map(x=>[x.clave,x.valor]));
 }
 async function abrirApariencia(){
-  await leerAjustes();palSel=ajustes.paleta||'1';dibujarPals();ir('apariencia');
+  await leerAjustes();palSel=ajustes.paleta||'1';dibujarPals();dibujarPortada();ir('apariencia');
+}
+/* ---- imagen de la portada ---- */
+const PORTADAS=[['repisa','Rinc\u00f3n con repisa','Jarr\u00f3n y jab\u00f3n apoyados'],['estilizada','Estilizada','La m\u00e1s ligera, con m\u00e1s aire'],['jabonera','Jabonera grande','La de antes']];
+function dibujarPortada(){
+  const c=$('#portadaSel');if(!c)return;
+  if(!perfil.p_textos){c.hidden=true;return}
+  c.hidden=false;const act=ajustes.portada||'repisa';
+  const solo=matchMedia('(display-mode: standalone)').matches?'&cliente':'';
+  c.innerHTML='<h3 style="font-family:\'Cormorant Garamond\',serif;font-weight:500;font-size:1.25rem;color:var(--bosque)">Imagen de la portada</h3><p class="sub" style="margin:4px 0 6px;font-size:.84rem">Toca una para usarla. Se aplica al momento y puedes cambiar cuando quieras.</p>'+PORTADAS.map(p=>'<div class="sw2"><span><b>'+p[1]+'</b><br><small style="color:#8a7f6a">'+p[2]+'</small><br><a class="enlace" style="display:inline-block;margin:6px 0 0;padding:0;text-align:left;font-size:.78rem" href="boceto.html?img='+p[0]+solo+'">Ver sin aplicar \u2197</a></span><input type="checkbox" data-v="'+p[0]+'"'+(p[0]===act?' checked':'')+' aria-label="Usar '+p[1]+'"></div>').join('');
+  c.querySelectorAll('input').forEach(i=>i.onchange=async()=>{
+    const v=i.dataset.v;if(v===(ajustes.portada||'repisa')){i.checked=true;return}
+    i.disabled=true;
+    const {error}=await sb.from('ajustes').upsert({clave:'portada',valor:v,actualizado:new Date().toISOString()},{onConflict:'clave'});
+    if(error){toast('No se pudo guardar: '+error.message,true);dibujarPortada();return}
+    ajustes.portada=v;toast('Portada cambiada \u2713');dibujarPortada();
+  });
 }
 function dibujarPals(){
   $('#verPaleta').href='boceto.html?paletas&p='+palSel+(matchMedia('(display-mode: standalone)').matches?'&cliente':'');const c=$('#pals');c.innerHTML='';
