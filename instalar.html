@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tierra Eden · Instálala en tu celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#F5EEE2;--musgo:#5E6E4B;--bosque:#2B3626;--arcilla:#B87454;--miel:#DDA94B;--linea:#d8c9ac}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',system-ui,sans-serif;background:var(--crema);color:#3A3329;line-height:1.55;font-size:17px;padding:18px 14px 40px}
+.hoja{max-width:760px;margin:0 auto}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--bosque);line-height:1.15}
+header{text-align:center;padding:14px 0 22px}
+.logo{font-family:'Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;color:var(--bosque);font-size:1.15rem}.logo span{color:var(--arcilla)}
+header img{width:84px;height:84px;border-radius:20px;margin:18px auto 12px;display:block}
+h1{font-size:2.1rem}
+.sub{color:#6b6150;margin-top:6px}
+.abrir{display:block;text-align:center;background:var(--bosque);color:var(--crema);text-decoration:none;border-radius:40px;padding:15px;margin:6px 0;letter-spacing:.06em}
+.nota{text-align:center;font-size:.9rem;color:#6b6150;margin-bottom:20px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:#fff;border:1px solid var(--linea);border-radius:20px;padding:20px 18px}
+h2{font-size:1.7rem;margin-bottom:4px}
+.con{font-size:.88rem;color:var(--musgo);margin-bottom:12px}
+ol{list-style:none;counter-reset:p}
+li{counter-increment:p;position:relative;padding:0 0 14px 42px}
+li::before{content:counter(p);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--bosque);color:var(--crema);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.aviso{background:#fbf3df;border-left:4px solid var(--miel);border-radius:0 14px 14px 0;padding:14px 18px;margin-top:16px}
+footer{text-align:center;font-size:.85rem;color:#6b6150;margin-top:24px}
+@media(max-width:640px){.dos{grid-template-columns:1fr}h1{font-size:1.85rem}}
+@media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0;font-size:14px}.abrir{border:1px solid var(--bosque)}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="hoja">
+<header>
+  <div class="logo">Tierra <span>Eden</span></div>
+  <img src="iconos/icon-192.png" alt="Ícono de Tierra Eden">
+  <h1>Llévanos en tu celular</h1>
+  <p class="sub">Instala Tierra Eden como una app. Es gratis y no pide ningún dato.</p>
+</header>
+
+<a class="abrir" href="boceto.html">Abrir Tierra Eden</a>
+<p class="nota">Primero toca este botón. La instalación se hace <b>estando en la tienda</b>, no en esta hoja.</p>
+
+<div class="dos">
+<section>
+  <h2>Android</h2>
+  <p class="con">Con Google Chrome</p>
+  <ol>
+    <li>Abre la tienda en <b>Chrome</b> con el botón de arriba.</li>
+    <li>Toca los <b>tres puntitos</b> ⋮ arriba a la derecha.</li>
+    <li>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
+    <li>Toca <b>Instalar</b>. El ícono queda junto a tus otras apps.</li>
+  </ol>
+</section>
+<section>
+  <h2>iPhone</h2>
+  <p class="con">Con Safari, el de la brújula</p>
+  <ol>
+    <li>Abre la tienda en <b>Safari</b> con el botón de arriba.</li>
+    <li>Toca <b>Compartir</b> (cuadrado con flecha hacia arriba). Si no lo ves, toca antes <b>···</b></li>
+    <li>Desliza y elige <b>Agregar a pantalla de inicio</b>.</li>
+    <li>Toca <b>Agregar</b>. El ícono queda en tu pantalla de inicio.</li>
+  </ol>
+</section>
+</div>
+
+<div class="aviso"><b>¿Te llegó por WhatsApp o Instagram?</b> Desde ahí no se puede instalar. Busca la opción <b>Abrir en Chrome</b> o <b>Abrir en Safari</b> y sigue los pasos.</div>
+
+<footer>Instalarla es opcional: también puedes usarla desde el navegador.</footer>
+</main>
+</body>
+</html>
