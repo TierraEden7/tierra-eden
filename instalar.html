@@ -30,6 +30,16 @@ li::before{content:counter(p);position:absolute;left:0;top:0;width:29px;height:2
 footer{text-align:center;font-size:.85rem;color:#6b6150;margin-top:24px}
 @media(max-width:640px){.dos{grid-template-columns:1fr}h1{font-size:1.85rem}}
 @media print{@page{size:A4;margin:12mm}body{background:#fff;padding:0;font-size:14px}.abrir{border:1px solid var(--bosque)}section{break-inside:avoid}}
+.elige{display:flex;gap:10px;margin:0 0 14px}
+.elige button{flex:1;font:inherit;padding:12px;border-radius:40px;border:1px solid var(--bosque);background:none;color:var(--bosque);cursor:pointer}
+.elige button.on{background:var(--bosque);color:var(--crema)}
+.dos.uno{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+.dos.uno section[hidden]{display:none}
+h2{margin-bottom:14px}
+li{font-size:1.08rem;padding-bottom:18px}
+li small{display:block;font-size:.9rem;color:#6b6150;margin-top:2px}
+.antes{background:#fbf3df;border-radius:16px;padding:13px 16px;margin-bottom:16px;font-size:.98rem}
+.abrir{margin-top:16px;font-size:1.1rem}
 </style>
 </head>
 <body>
@@ -38,38 +48,54 @@ footer{text-align:center;font-size:.85rem;color:#6b6150;margin-top:24px}
   <div class="logo">Tierra <span>Eden</span></div>
   <img src="iconos/icon-192.png" alt="Ícono de Tierra Eden">
   <h1>Llévanos en tu celular</h1>
-  <p class="sub">Instala Tierra Eden como una app. Es gratis y no pide ningún dato.</p>
+  <p class="sub">Deja nuestra tienda en tu pantalla, como cualquier app. Es gratis.</p>
 </header>
 
-<a class="abrir" href="boceto.html">Abrir Tierra Eden</a>
-<p class="nota">Primero toca este botón. La instalación se hace <b>estando en la tienda</b>, no en esta hoja.</p>
+<div class="elige" id="elige" hidden>
+  <button type="button" data-t="android">Tengo Android</button>
+  <button type="button" data-t="iphone">Tengo iPhone</button>
+</div>
 
-<div class="dos">
-<section>
-  <h2>Android</h2>
-  <p class="con">Con Google Chrome</p>
+<div class="antes" id="antes"><b>¿Abriste este enlace desde WhatsApp?</b><br>
+  <span data-t="android">Si arriba ves <b>⋮</b>, tócalo y elige <b>Abrir en Chrome</b>.</span>
+  <span data-t="iphone">Toca el ícono de la <b>brújula</b> para abrirlo en <b>Safari</b>.</span>
+</div>
+
+<div class="dos" id="pasos">
+<section data-t="android">
+  <h2>En Android</h2>
   <ol>
-    <li>Abre la tienda en <b>Chrome</b> con el botón de arriba.</li>
-    <li>Toca los <b>tres puntitos</b> ⋮ arriba a la derecha.</li>
-    <li>Elige <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</li>
-    <li>Toca <b>Instalar</b>. El ícono queda junto a tus otras apps.</li>
+    <li>Toca el botón <b>Abrir Tierra Eden</b>, aquí abajo.</li>
+    <li>Ya en la tienda, toca los <b>tres puntitos ⋮</b><small>Están arriba a la derecha.</small></li>
+    <li>Elige <b>Instalar app</b> y confirma.<small>En algunos teléfonos dice “Agregar a pantalla principal”.</small></li>
   </ol>
 </section>
-<section>
-  <h2>iPhone</h2>
-  <p class="con">Con Safari, el de la brújula</p>
+<section data-t="iphone">
+  <h2>En iPhone</h2>
   <ol>
-    <li>Abre la tienda en <b>Safari</b> con el botón de arriba.</li>
-    <li>Toca <b>Compartir</b> (cuadrado con flecha hacia arriba). Si no lo ves, toca antes <b>···</b></li>
-    <li>Desliza y elige <b>Agregar a pantalla de inicio</b>.</li>
-    <li>Toca <b>Agregar</b>. El ícono queda en tu pantalla de inicio.</li>
+    <li>Toca el botón <b>Abrir Tierra Eden</b>, aquí abajo.</li>
+    <li>Ya en la tienda, toca <b>Compartir</b>.<small>Es un cuadrado con una flecha hacia arriba. Si no lo ves, toca antes ···</small></li>
+    <li>Elige <b>Agregar a pantalla de inicio</b> y toca <b>Agregar</b>.<small>Si no aparece, desliza el menú hacia arriba.</small></li>
   </ol>
 </section>
 </div>
 
-<div class="aviso"><b>¿Te llegó por WhatsApp o Instagram?</b> Desde ahí no se puede instalar. Busca la opción <b>Abrir en Chrome</b> o <b>Abrir en Safari</b> y sigue los pasos.</div>
+<a class="abrir" href="boceto.html">Abrir Tierra Eden</a>
+<p class="nota">Mira los pasos 2 y 3 antes de tocar: la pantalla va a cambiar.</p>
 
-<footer>Instalarla es opcional: también puedes usarla desde el navegador.</footer>
+<footer><b>¡Listo!</b> Verás un ícono verde con una hoja.<br>Si prefieres no instalarla, puedes usar la tienda igual, desde el navegador.</footer>
 </main>
+<script>
+(function(){
+  var e=document.getElementById('elige'),p=document.getElementById('pasos');
+  function ver(t){
+    document.querySelectorAll('section[data-t],#antes span[data-t]').forEach(function(x){x.hidden=x.getAttribute('data-t')!==t});
+    e.querySelectorAll('button').forEach(function(b){b.className=b.getAttribute('data-t')===t?'on':''});
+  }
+  e.hidden=false;p.className='dos uno';
+  e.onclick=function(ev){var b=ev.target.closest('button');if(b)ver(b.getAttribute('data-t'))};
+  ver(/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)?'iphone':'android');
+})();
+</script>
 </body>
 </html>
