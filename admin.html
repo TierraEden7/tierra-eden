@@ -139,6 +139,19 @@ select{width:100%;padding:14px;border:1px solid var(--linea);border-radius:12px;
 .login .clave .ojo{right:8px}
 .login .btn{width:auto;min-width:240px;margin:26px auto 0;padding:14px 30px;font-size:.72rem;font-weight:400;border:1px solid transparent;background:color-mix(in srgb,var(--musgo) 90%,var(--crema));color:var(--crema);box-shadow:0 0 0 4px var(--crema),0 0 0 5px color-mix(in srgb,var(--musgo) 45%,transparent)}
 .login .btn.sec{background:transparent;color:var(--musgo);border-color:var(--musgo);box-shadow:none;margin-top:20px}
+/* menu de inicio completo en el celular */
+@media(max-width:600px){
+  body:has(#inicio:not([hidden])){padding-bottom:env(safe-area-inset-bottom)}
+  body:has(#inicio:not([hidden])) main{padding:10px 12px 8px}
+  #inicio .hola{padding:9px 14px;margin-bottom:10px;font-size:.88rem;line-height:1.35;border-radius:14px}
+  #inicio .tiles{gap:9px;grid-auto-rows:minmax(clamp(80px,calc((100svh - 230px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 4),126px),auto)}
+  #inicio .tile{min-height:0;padding:7px 6px;gap:3px;border-radius:16px}
+  #inicio .tile .ic{font-size:1.4rem}
+  #inicio .tile b{font-size:1.12rem;line-height:1.1}
+  #inicio .tile small{font-size:.7rem;line-height:1.2}
+  #inicio .tile:last-child:nth-child(odd){grid-column:1/-1}
+  #inicio .enlace{margin-top:6px;padding:9px 6px;font-size:.86rem}
+}
 </style>
 </head>
 <body>
